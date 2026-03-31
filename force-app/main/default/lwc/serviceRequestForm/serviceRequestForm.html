@@ -1,0 +1,107 @@
+<!--
+  @description LWC for creating new Service Requests.
+  @author      Praveena Ayyappan
+-->
+<template>
+    <lightning-card title="New Service Request" icon-name="standard:service_request">
+        <div class="slds-p-around_medium form-container">
+
+            <!-- Step Indicator -->
+            <div class="step-indicator">
+                <div class={step1Class}>1. Details</div>
+                <div class="step-divider"></div>
+                <div class={step2Class}>2. Review</div>
+                <div class="step-divider"></div>
+                <div class={step3Class}>3. Confirm</div>
+            </div>
+
+            <!-- Step 1: Request Details -->
+            <template if:true={isStep1}>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-combobox
+                            name="category"
+                            label="Category"
+                            value={category}
+                            options={categoryOptions}
+                            onchange={handleCategoryChange}
+                            required>
+                        </lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-combobox
+                            name="priority"
+                            label="Priority"
+                            value={priority}
+                            options={priorityOptions}
+                            onchange={handlePriorityChange}
+                            required>
+                        </lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-m-top_medium">
+                        <lightning-textarea
+                            name="description"
+                            label="Description"
+                            value={description}
+                            onchange={handleDescriptionChange}
+                            max-length="1000"
+                            required>
+                        </lightning-textarea>
+                    </div>
+                </div>
+                <div class="slds-m-top_medium">
+                    <lightning-button
+                        label="Next: Review"
+                        variant="brand"
+                        onclick={goToStep2}>
+                    </lightning-button>
+                </div>
+            </template>
+
+            <!-- Step 2: Review -->
+            <template if:true={isStep2}>
+                <div class="review-section">
+                    <h3 class="slds-text-heading_small slds-m-bottom_small">Review Your Request</h3>
+                    <dl class="review-list">
+                        <dt>Category</dt>  <dd>{category}</dd>
+                        <dt>Priority</dt>  <dd class={priorityClass}>{priority}</dd>
+                        <dt>Description</dt><dd>{description}</dd>
+                    </dl>
+                </div>
+                <div class="slds-m-top_medium button-group">
+                    <lightning-button label="Back" onclick={goToStep1}></lightning-button>
+                    <lightning-button
+                        label="Submit Request"
+                        variant="brand"
+                        onclick={handleSubmit}
+                        disabled={isSubmitting}>
+                    </lightning-button>
+                </div>
+            </template>
+
+            <!-- Step 3: Success -->
+            <template if:true={isStep3}>
+                <div class="success-container">
+                    <lightning-icon icon-name="utility:success" variant="success" size="large"></lightning-icon>
+                    <h2 class="slds-text-heading_medium slds-m-top_medium">Request Submitted!</h2>
+                    <p class="slds-text-body_regular slds-m-top_small">
+                        Your service request <strong>{submittedId}</strong> has been created successfully.
+                        You will be notified when the status changes.
+                    </p>
+                    <lightning-button
+                        class="slds-m-top_medium"
+                        label="Create Another"
+                        variant="brand"
+                        onclick={resetForm}>
+                    </lightning-button>
+                </div>
+            </template>
+
+            <!-- Spinner overlay -->
+            <template if:true={isSubmitting}>
+                <lightning-spinner alternative-text="Submitting..." size="medium"></lightning-spinner>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
